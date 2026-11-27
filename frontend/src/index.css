@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-800 antialiased;
+  }
+}
+
+@layer components {
+  /* Small reusable button styles, used by the pages built later. */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary text-white hover:bg-primary-700;
+  }
+
+  .btn-secondary {
+    @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-100;
+  }
+
+  .btn-danger {
+    @apply btn bg-danger text-white hover:bg-red-700;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary-100;
+  }
+
+  .label {
+    @apply mb-1 block text-sm font-medium text-slate-700;
+  }
+
+  .card {
+    @apply rounded-xl border border-slate-200 bg-white p-5 shadow-card;
+  }
+}
+
+/* ---------- Printing the timetable ---------- */
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 8mm;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  /* Keep the subject colors on paper / PDF. */
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* Row heights: smaller on paper so the whole week fits on one page. */
+.timetable-grid {
+  --row-height: 84px;
+  --lunch-height: 32px;
+}
+
+@media print {
+  .timetable-grid {
+    --row-height: 58px;
+    --lunch-height: 22px;
+    gap: 2px;
+    break-inside: avoid;
+  }
+
+  .session-block {
+    padding: 4px;
+    font-size: 10px;
+    line-height: 1.2;
+  }
+
+  /* No hover "+" on paper. */
+  .empty-slot span {
+    display: none;
+  }
+
+  @page {
+    size: A4 landscape;
+    margin: 6mm;
+  }
+}
